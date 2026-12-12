@@ -5,11 +5,15 @@ def bubble_sort(data):
     comparisons = 0
     swaps = 0
     for i in range(n):
+        swapped = False
         for j in range(0, n-i-1):
             comparisons += 1
             if data[j] > data[j+1]:
                 data[j], data[j+1] = data[j+1], data[j]
                 swaps += 1
+                swapped = True
+        if not swapped:
+            break
     return data, comparisons, swaps
 
 def selection_sort(data):
@@ -50,10 +54,10 @@ def generate_data(size):
     return data
 
 def compare_algorithms(data):
-    bubble_result = bubble_sort(data)
-    selection_result = selection_sort(data)
-    insertion_result = insertion_sort(data)
     print("\nOriginal data:", data)
+    bubble_result = bubble_sort(data.copy())
+    selection_result = selection_sort(data.copy())
+    insertion_result = insertion_sort(data.copy())
     
     print("\nBubble sort results:", bubble_result[0])
     print("Comparisons for bubble sort:", bubble_result[1])
@@ -68,14 +72,26 @@ def compare_algorithms(data):
     print("Swaps for insertion sort:", insertion_result[2])
 
 def tests():
-    pass
+    print("\n==== Tests ====")
+    test_1 = generate_data(5)
+    test_2 = [1, 2, 3, 4, 5, 6, 7, 8]
+    test_3 = [8, 7, 6, 5, 4, 3, 2, 1]
+    test_4 = [1, 2, 5, 4, 3, 6, 7, 8]
+
+    compare_algorithms(test_1)
+    compare_algorithms(test_2)
+    compare_algorithms(test_3)
+    compare_algorithms(test_4)
 
 def main():
-    print("==== Sorting Simulation ====")
-    size = int(input("Enter the amount of numbers you want to generate: "))
-    data = generate_data(size)
-    print("Generated data:", data)
+    print("\n==== Sorting Simulation ====")
     while True:
+        size = int(input("Enter the amount of numbers you want to generate or (11) for tests: "))
+        if size == 11:
+            tests()
+            continue
+        data = generate_data(size)
+        print("Generated data:", data)
         print("\nChoose a sorting algorithm:")
         print("1. Bubble Sort")
         print("2. Selection Sort")
@@ -102,6 +118,7 @@ def main():
             break
         else:
             print("Invalid choice. Please enter 1-5")
+
 
 
 if __name__ == "__main__":

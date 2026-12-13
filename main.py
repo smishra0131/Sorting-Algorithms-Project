@@ -86,8 +86,8 @@ def tests():
 def main():
     print("\n==== Sorting Simulation ====")
     while True:
-        size = int(input("Enter the amount of numbers you want to generate or (11) for tests: "))
-        if size == 11:
+        size = int(input("Enter the amount of numbers you want to generate or (0) for tests: "))
+        if size == 0:
             tests()
             continue
         data = generate_data(size)
@@ -102,15 +102,18 @@ def main():
         if choice == "1":
             result = bubble_sort(data)
             print("\nSorted List:", result[0])
-            print("Comparisons and swaps for bubble sort:", result[1], result[2])
+            print("Comparisons for bubble sort:", result[1])
+            print("Swaps for bubble sort:", result[2])
         elif choice == "2":
             result = selection_sort(data)
             print("\nSorted List:", result[0])
-            print("Comparisons and swaps for selection sort:", result[1], result[2])
+            print("Comparisons for selection sort:", result[1])
+            print("Swaps for selection sort:", result[2])
         elif choice == "3":
             result = insertion_sort(data)
             print("\nSorted List:", result[0])
-            print("Comparisons and swaps for insertion sort:", result[1], result[2])
+            print("Comparisons for insertion sort:", result[1])
+            print("Swaps for insertion sort:", result[2])
         elif choice == "4":
             compare_algorithms(data)
         elif choice == "5":

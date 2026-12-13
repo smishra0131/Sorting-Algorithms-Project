@@ -1,6 +1,7 @@
 import random
 
 def bubble_sort(data):
+    """Function for bubble sort algorithm."""
     n = len(data)
     comparisons = 0
     swaps = 0
@@ -17,6 +18,7 @@ def bubble_sort(data):
     return data, comparisons, swaps
 
 def selection_sort(data):
+    """Function for selection sort algorithm."""
     n = len(data)
     comparisons = 0
     swaps = 0
@@ -32,6 +34,7 @@ def selection_sort(data):
     return data, comparisons, swaps
 
 def insertion_sort(data):
+    """Function for insertion sort algorithm."""
     comparisons = 0
     swaps = 0
     for i in range(1, len(data)):
@@ -48,12 +51,14 @@ def insertion_sort(data):
     return data, comparisons, swaps
 
 def generate_data(size):
+    """Generates a list of random integers of the number specifiied by the user."""
     data = []
     for i in range(size):
         data.append(random.randint(0, 100))
     return data
 
 def compare_algorithms(data):
+    """Compares bubble sort, selection sort, and insertion sort based on the number of comparisons and swaps."""
     print("\nOriginal data:", data)
     bubble_result = bubble_sort(data.copy())
     selection_result = selection_sort(data.copy())
@@ -72,6 +77,7 @@ def compare_algorithms(data):
     print("Swaps for insertion sort:", insertion_result[2])
 
 def tests():
+    """Runs the test for all the sorting algorithms."""
     print("\n==== Tests ====")
     test_1 = generate_data(5)
     test_2 = [1, 2, 3, 4, 5, 6, 7, 8]
@@ -84,9 +90,13 @@ def tests():
     compare_algorithms(test_4)
 
 def main():
+    """Displays result of the sorting algorithms based on the user's choice."""
     print("\n==== Sorting Simulation ====")
     while True:
         size = int(input("Enter the amount of numbers you want to generate or (0) for tests: "))
+        if size == 1:
+            print("Enter either 0 or a number greater than 1.")
+            continue
         if size == 0:
             tests()
             continue
